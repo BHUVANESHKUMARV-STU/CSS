@@ -1,0 +1,48 @@
+/* ===== MAIN LAYOUT ===== */
+
+.employee-layout {
+  display: flex;
+  height: 100vh;
+}
+
+/* ===== SIDEBAR ===== */
+
+.employee-sidebar {
+  width: 240px;
+  height: 100vh;
+  background: #0f4c81;
+  position: fixed;
+  left: 0;
+  top: 0;
+}
+
+/* ===== RIGHT SECTION ===== */
+
+.employee-right {
+  margin-left: 240px;
+  width: calc(100% - 240px);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+/* ===== NAVBAR SPACE ===== */
+
+.employee-content {
+  flex: 1;
+  padding: 24px;
+  margin-top: 80px;
+  overflow-y: auto;
+}
+
+/* ===== FOOTER ===== */
+
+.employee-footer {
+  height: 40px;
+  flex-shrink: 0;
+  background: #f1f5f9;
+  text-align: center;
+  line-height: 40px;
+  font-size: 13px;
+  color: #475569;
+}
