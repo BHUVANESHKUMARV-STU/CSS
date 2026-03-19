@@ -143,13 +143,14 @@
   background:#15803d;
 }
 
-.cancel-btn{
+.cancel-btnn{
   background:#dc2626;
   border:none;
   padding:8px 16px;
   border-radius:6px;
   color:white;
   cursor:pointer;
+  margin-left: 15px;
 }
 
 .cancel-btn:hover{
@@ -171,6 +172,7 @@
   padding:24px;
   border-radius:16px;
   box-shadow:0 6px 18px rgba(0,0,0,0.05);
+  margin-top: 20px;
 }
 
 .profile-card h3{
@@ -310,4 +312,77 @@ select:focus{
     gap:15px;
   }
 
+}
+
+.exit-btn {
+  background: #ff4d4f;
+  color: #ffffff;
+  border: 2px solid #ff4d4f;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.exit-btn:hover {
+  background: #ff4d4f;
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 77, 79, 0.3);
+}
+
+.exit-btn:active {
+  transform: scale(0.96);
+}
+.submit-btn:disabled {
+  background: grey;
+  cursor: not-allowed;
+}
+
+.submit-btn {
+  background: #4a90e2;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.exit-form-wrapper {
+  max-height: 0;
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+
+.exit-form-wrapper.open {
+  max-height: 600px; /* increase if content cuts */
+  margin-top: 20px;
+}
+
+.exit-form-card {
+  padding: 20px;
+  background: #fff;
+  border-radius: 12px;
+
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: all 0.3s ease;
+  margin-top: 20px; /* 👈 IMPORTANT */
+}
+
+.exit-form-wrapper.open .exit-form-card {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.exit-success-msg {
+  background: #e6fffa;
+  color: #065f46;
+  padding: 10px 15px;
+  border-radius: 8px;
+  margin-top: 15px;
+  font-size: 14px;
+  font-weight: 500;
 }

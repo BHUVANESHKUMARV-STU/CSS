@@ -5,10 +5,26 @@ import "./EmployeeProfile.css";
 const EmployeeProfile = () => {
   const [isEditing, setIsEditing] = useState(false);
 
+  const [exitSubmitted, setExitSubmitted] = useState(false);
+
   const departments = ["IT", "HR", "Finance", "Production", "Sales"];
   const managers = ["HR Manager", "Tech Lead", "Plant Head", "Admin Manager"];
   const employmentTypes = ["Permanent", "Contract", "Intern"];
   const branches = ["Chennai", "Bangalore", "Hyderabad", "Mumbai"];
+
+  const [showExitForm, setShowExitForm] = useState(false);
+
+  const [exitForm, setExitForm] = useState({
+    lastWorkingDate: "",
+    reason: "",
+    feedback: "",
+    assets: {
+      laptop: false,
+      idCard: false,
+      accessCard: false,
+      headset: false,
+    },
+  });
 
   const [profile, setProfile] = useState({
     name: "Bhuvanesh Kumar",
@@ -52,6 +68,52 @@ const EmployeeProfile = () => {
       ...prev,
       [name]: value,
     }));
+  };
+
+  const handleExitChange = (e) => {
+    const { name, value } = e.target;
+
+    setExitForm((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  const handleAssetChange = (e) => {
+    const { name, checked } = e.target;
+
+    setExitForm((prev) => ({
+      ...prev,
+      assets: {
+        ...prev.assets,
+        [name]: checked,
+      },
+    }));
+  };
+
+  const submitExitRequest = () => {
+    if (!exitForm.lastWorkingDate || !exitForm.reason) {
+      alert("Please fill all required fields ⚠️");
+      return;
+    }
+
+    const allAssetsReturned = Object.values(exitForm.assets).every(
+      (val) => val,
+    );
+
+    if (!allAssetsReturned) {
+      alert("Please return all company assets before submitting 🚫");
+      return;
+    }
+
+    console.log("Exit Data:", exitForm);
+
+    setExitSubmitted(true); // show success
+
+    // ⏳ wait 3 seconds then close form
+    setTimeout(() => {
+      setShowExitForm(false);
+    }, 1000);
   };
 
   const handleSave = () => {
@@ -108,13 +170,17 @@ const EmployeeProfile = () => {
     </div>
   );
 
+  const isExitReady =
+    exitForm.lastWorkingDate &&
+    exitForm.reason &&
+    Object.values(exitForm.assets).every((val) => val);
+
   return (
     <div className="profile-wrapper">
       {/* PAGE HEADER */}
 
       <div className="profile-page-header">
         <h1>My Profile</h1>
-       
       </div>
 
       {/* PROFILE HEADER */}
@@ -139,9 +205,20 @@ const EmployeeProfile = () => {
         </div>
 
         {!isEditing ? (
-          <button className="editt-btn" onClick={() => setIsEditing(true)}>
-            Edit Profile
-          </button>
+          <div className="action-buttons">
+            <button className="editt-btn" onClick={() => setIsEditing(true)}>
+              Edit Profile
+            </button>
+
+            {!exitSubmitted && (
+              <button
+                className="exit-btn"
+                onClick={() => setShowExitForm(!showExitForm)}
+              >
+                Apply Exit
+              </button>
+            )}
+          </div>
         ) : (
           <div className="action-buttons">
             <button className="save-btn" onClick={handleSave}>
@@ -153,6 +230,110 @@ const EmployeeProfile = () => {
             </button>
           </div>
         )}
+      </div>
+
+      <div className={`exit-form-wrapper ${showExitForm ? "open" : ""}`}>
+        <div className="exit-form-card">
+          <h3>Employee Exit Form</h3>
+
+          <div className="info-grid">
+            <div>
+              <label>Last Working Date</label>
+              <input
+                type="date"
+                name="lastWorkingDate"
+                value={exitForm.lastWorkingDate}
+                onChange={handleExitChange}
+              />
+            </div>
+
+            <div>
+              <label>Reason for Exit</label>
+              <input
+                type="text"
+                name="reason"
+                value={exitForm.reason}
+                onChange={handleExitChange}
+              />
+            </div>
+
+            <div className="full-width">
+              <label>Feedback</label>
+              <textarea
+                name="feedback"
+                value={exitForm.feedback}
+                onChange={handleExitChange}
+              />
+            </div>
+          </div>
+
+          <h4>Asset Handover</h4>
+
+          {exitSubmitted && (
+            <div className="exit-success-msg">
+              ✅ Exit request submitted successfully!
+            </div>
+          )}
+
+          <div className="checkbox-grid">
+            <label>
+              <input
+                type="checkbox"
+                name="laptop"
+                checked={exitForm.assets.laptop}
+                onChange={handleAssetChange}
+              />
+              Laptop
+            </label>
+
+            <label>
+              <input
+                type="checkbox"
+                name="idCard"
+                checked={exitForm.assets.idCard}
+                onChange={handleAssetChange}
+              />
+              ID Card
+            </label>
+
+            <label>
+              <input
+                type="checkbox"
+                name="accessCard"
+                checked={exitForm.assets.accessCard}
+                onChange={handleAssetChange}
+              />
+              Access Card
+            </label>
+
+            <label>
+              <input
+                type="checkbox"
+                name="headset"
+                checked={exitForm.assets.headset}
+                onChange={handleAssetChange}
+              />
+              Headset
+            </label>
+          </div>
+
+          <div className="exit-actions">
+            <button
+              className="submit-btn"
+              onClick={submitExitRequest}
+              disabled={!isExitReady}
+            >
+              Submit Exit
+            </button>
+
+            <button
+              className="cancel-btnn"
+              onClick={() => setShowExitForm(false)}
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
       </div>
 
       {/* PROFILE GRID */}

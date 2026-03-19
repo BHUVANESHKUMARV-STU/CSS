@@ -1,18 +1,18 @@
 {
   "files": {
-    "main.css": "/static/css/main.202931ad.css",
-    "main.js": "/static/js/main.e0e33de0.js",
+    "main.css": "/static/css/main.ee9f224f.css",
+    "main.js": "/static/js/main.95269e70.js",
     "static/css/550.2aef3771.chunk.css": "/static/css/550.2aef3771.chunk.css",
     "static/js/550.38a7fcaf.chunk.js": "/static/js/550.38a7fcaf.chunk.js",
     "static/js/82.4c50e4d5.chunk.js": "/static/js/82.4c50e4d5.chunk.js",
-    "static/js/239.08d3c121.chunk.js": "/static/js/239.08d3c121.chunk.js",
+    "static/js/239.f01c9340.chunk.js": "/static/js/239.f01c9340.chunk.js",
     "static/js/206.1c9e29ee.chunk.js": "/static/js/206.1c9e29ee.chunk.js",
     "static/media/login-bg.mp4": "/static/media/login-bg.e28c95ee73ffe84089a7.mp4",
     "static/media/ccs-logo.png": "/static/media/ccs-logo.b8b8e2487c820a43aa1d.png",
     "index.html": "/index.html"
   },
   "entrypoints": [
-    "static/css/main.202931ad.css",
-    "static/js/main.e0e33de0.js"
+    "static/css/main.ee9f224f.css",
+    "static/js/main.95269e70.js"
   ]
 }
